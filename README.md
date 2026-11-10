@@ -72,7 +72,7 @@ Once connected, ask your agent to use Patentext:
 
 > Read the patent draft that's in review and summarize the open comments.
 
-When your agent sends a message to the Patentext agent, Patentext shows it in that conversation as sent by you through MCP. Some responses take a few minutes; your agent can check for the result while the Patentext agent works. A message sent while the agent is working waits for it to finish, unless your agent asks to interrupt.
+When your agent sends a message to the Patentext agent, Patentext shows it in that conversation as sent by you through MCP. Some responses take a few minutes; your agent can check for the result while the Patentext agent works. A message sent while the agent is answering one of your earlier messages waits for that turn to finish, or interrupts it if your agent asks to. If the agent is answering someone else in your organization, your agent waits and sends again.
 
 Messages to the Patentext agent are rate limited per user and per organization. If your agent reports `McpRateLimited`, wait for the time it gives, or continue in Patentext Lab.
 
