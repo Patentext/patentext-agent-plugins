@@ -1,16 +1,12 @@
 <img src="plugins/patentext/assets/icon.png" alt="Patentext" width="64" />
 
-# Patentext Agent Plugins
+# Patentext for Codex and Claude Code
 
-Connect your AI agent to [Patentext](https://patentext.com) to build and continue your company's patent strategy.
-
-The Patentext plugin lets your agent catch up on your strategy conversation, contribute information about your business, and answer the strategy agent's follow-up questions. It includes the connection to Patentext and a skill that guides your agent through the conversation.
-
-You'll need a Patentext Lab account with access to your organization's strategy workspace, and a current version of Codex or Claude Code with plugin support.
+Install one plugin to connect to Patentext Lab and work with Pat. The plugin includes nine workflow skills and the hosted MCP connection. You need an active Lab membership and a client with plugin support. Each action uses your organization's current permissions and subscription.
 
 ## Install
 
-Choose your agent below. The plugin connects to Patentext's hosted service; there is no server to run locally.
+Choose your agent below. The plugin connects to Patentext's hosted service. You do not need a local server.
 
 ### Codex
 
@@ -48,33 +44,45 @@ The plugin uses your Patentext sign-in. You do not need to create or paste an AP
 - **Codex:** follow the connection prompt when installing or first using Patentext.
 - **Claude Code:** enter `/mcp`, select the Patentext server, and follow the authentication flow.
 
-Complete the browser sign-in with the account you use for Patentext. If asked to choose an organization, select the one whose strategy you want to work on, then return to your agent.
+Complete the browser sign-in with the account you use for Patentext. If asked to choose an organization, select the one whose records you want to use, then return to your agent.
 
-To check the connection, ask: **"Use Patentext to show me the current state of our patent strategy."** Your agent should retrieve the strategy workspace or explain any remaining access issue.
+Ask “Use Patentext to show my organization, role and plan without changing anything.” Check the organization before continuing. If it is wrong, reconnect under the correct organization.
 
-## Try it
+## Try a workflow
 
-Once connected, ask your agent to use Patentext:
+| Skill                | Example                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `patentext`          | What needs my attention on the Lab dashboard?                                       |
+| `pat`                | Find my last conversation with Pat and summarize open questions.                    |
+| `strategy`           | Which revenue sources have gaps in invention coverage?                              |
+| `inventions`         | Show untracked discoveries and their originality status.                            |
+| `disclosures`        | Help Pat complete the disclosure using the facts in these design notes.             |
+| `projects`           | Check what I still need before submitting this project.                             |
+| `portfolio`          | Group these applications by family and jurisdiction.                                |
+| `application-review` | Compare the shared draft to the disclosure and show me proposed comments privately. |
+| `administration`     | Check pending invitations before inviting our new engineer.                         |
 
-> Show me where we left off with our Patentext strategy.
+## Control what changes
 
-> Help me continue our patent strategy interview in Patentext.
+Messages and questionnaire answers can change records. For a private review, ask your agent to read only. Posting a draft comment or changing tracking can take effect immediately. Pat handles substantive edits. Your agent can approve supported proposals automatically if you instruct it to. Check the target, role and scope before delegating decisions.
 
-> Summarize our Patentext strategy conversation and the questions still outstanding.
-
-When you ask your agent to contribute answers, those messages become part of your organization's strategy conversation in Patentext. Some strategy responses take a few minutes; your agent can check for the result while the strategy agent works.
+Upload receipts, submit projects, approve filing, sign agreements and manage payments in Lab. Keep confidential material out of public prompts and issue reports. Read the [agent integration guide](https://docs.patentext.com/agent-integration/overview) for more examples.
 
 ## Other MCP-compatible agents
 
 For an agent that supports remote MCP servers with OAuth, add a connection using:
 
-| Setting | Value |
-| --- | --- |
-| Server URL | `https://server.patentext.com/mcp` |
-| Transport | Streamable HTTP |
+| Setting        | Value                              |
+| -------------- | ---------------------------------- |
+| Server URL     | `https://server.patentext.com/mcp` |
+| Transport      | Streamable HTTP                    |
 | Authentication | OAuth using your Patentext account |
 
-Follow your agent's instructions for adding a remote MCP server and completing sign-in. A direct connection provides the strategy tools; the plugin also includes the strategy skill.
+Follow your agent's instructions for adding a remote MCP server and completing sign-in. The direct connection provides tools. Install the plugin for the nine workflow skills. Use one connection per client.
+
+## Maintainers
+
+See the [validation and release checklist](TESTING.md) for local tests, hosted acceptance and rollout order.
 
 ## Help
 
@@ -84,3 +92,11 @@ Follow your agent's instructions for adding a remote MCP server and completing s
 - **Sign-in has expired:** reconnect Patentext through your agent's connection settings. In Claude Code, use `/mcp` to re-authenticate.
 
 For installation problems, [open an issue](https://github.com/Patentext/patentext-agent-plugins/issues) with your agent's name, version, and the error message. Keep credentials and confidential invention details out of public issues.
+
+## License
+
+The [MIT License](LICENSE) covers the plugin source, configuration, skills, documentation and validation scripts. Keep the copyright and permission notice with copies or substantial portions of this work.
+
+Patentext, Inc. reserves all rights in the Patentext name, logos, icons and other branding assets. These assets are excluded from the MIT license. No trademark rights are granted.
+
+The hosted MCP server, Pat and Patentext platform remain proprietary. Use of the hosted service is subject to the [Patentext Terms of Service](https://patentext.com/legal/terms-conditions).

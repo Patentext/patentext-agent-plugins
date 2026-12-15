@@ -1,7 +1,8 @@
 {
 	"name": "patentext",
-	"version": "0.1.2",
-	"description": "Connect your agent to the Patentext platform to build your patent strategy and manage your portfolio.",
+	"version": "0.2.0",
+	"license": "MIT",
+	"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
 	"author": {
 		"name": "Patentext",
 		"url": "https://patentext.com"
