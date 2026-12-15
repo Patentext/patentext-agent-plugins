@@ -1,14 +1,14 @@
 # Patentext
 
-Connect your agent to the Patentext strategy agent to read and continue your organization's patent strategy conversation.
+This package connects Codex and Claude Code to the hosted Patentext server and supplies nine workflow skills. See the [installation guide](../../README.md) and [release checklist](../../TESTING.md).
 
 ## Package contents
 
-- `.codex-plugin/plugin.json`: OpenAI compatibility manifest, explicitly referencing the shared skill and MCP configuration.
+- `.codex-plugin/plugin.json`: OpenAI compatibility manifest, explicitly referencing the shared skills and MCP configuration.
 - `.claude-plugin/plugin.json`: Claude Code plugin metadata.
 - `.mcp.json`: shared remote MCP connection configuration for OpenAI clients and Claude Code.
 - `mcp.json`: equivalent connection settings in the portable Agent Plugins MCP format.
-- `skills/strategy/SKILL.md`: shared instructions for strategy conversations.
+- `skills/<name>/SKILL.md` contains a short workflow, relevant tools and a guide to read on demand.
 - `assets/`: plugin branding assets.
 
 The package uses the supported OpenAI compatibility layout because the local Codex 0.162.0 loader discovered the strategy skill but reported no MCP servers with a root portable `plugin.json`. Using `.codex-plugin/plugin.json` with `mcpServers: "./.mcp.json"` restored server discovery. Keep the root portable manifest absent while this workaround is needed.
@@ -19,4 +19,8 @@ The production endpoint is `https://server.patentext.com/mcp`, using Streamable 
 
 Keep the endpoint synchronized in both MCP files. The portable format uses `type: "streamable-http"`; `.mcp.json` uses `type: "http"`. The server publishes OAuth discovery metadata for clients to initiate sign-in.
 
-See the [installation and usage guide](../../README.md) for customer instructions. Plugin discovery has been checked with the local loader; a complete desktop sign-in and strategy-tool call still needs verification.
+## Maintain the skills
+
+Write a short task-oriented description and keep the body under 400 words. Use the tool names from the server contract in backticks. Include the relevant public workflow guide slug so agents can find it through `read_product_docs`. Keep detailed product explanations in the guides. The pat skill covers polling, questionnaires and both approval paths.
+
+Keep both plugin versions and descriptions synchronized. The shared MCP config belongs at the package root. Never bundle a user session, access token or approval ID.

@@ -1,0 +1,11 @@
+{
+  "name": "patentext-agent-plugins",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "npm run validate && npm test",
+    "check:docs": "node scripts/validate.mjs --docs",
+    "test:install": "node scripts/test-install.mjs"
+  }
+}
