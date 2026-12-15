@@ -1,5 +1,6 @@
 {
   "name": "patentext-agent-plugins",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "validate": "node scripts/validate.mjs",

@@ -8,6 +8,8 @@ npm run check:docs
 npm run validate -- --spec ../patentext-origin/docs/external-mcp-specification.md
 ```
 
+Keep the root and packaged MIT license notices identical. CI checks both copies and the license identifiers in the manifests.
+
 The first command checks both marketplaces, the package, MCP configurations, local links and all skill names and tool references. It also tests invalid package variants in temporary copies. The network check reads only the public guide index and referenced Markdown. CI runs offline checks on pull requests and checks published links weekly and on manual dispatch.
 
 The server contract in `docs/external-mcp-specification.md` supplies the tool names and permission levels in `scripts/tools.json`. Run the third command against a checkout of the matching server version before release. Reconcile additions, removals and permission changes with the affected skills and update the snapshot and inventory count together.
@@ -23,7 +25,7 @@ mkdir -p "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"
 codex plugin marketplace add "$PWD"
 codex plugin add patentext@patentext-agent-plugins
 codex plugin list --marketplace patentext-agent-plugins --json
-claude plugin validate ./plugins/patentext
+claude plugin validate --profile directory ./plugins/patentext
 claude plugin marketplace add "$PWD"
 claude plugin install patentext@patentext-agent-plugins
 claude plugin details patentext@patentext-agent-plugins

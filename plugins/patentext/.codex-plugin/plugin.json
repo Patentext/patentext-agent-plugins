@@ -1,6 +1,7 @@
 {
 	"name": "patentext",
 	"version": "0.2.0",
+	"license": "MIT",
 	"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
 	"author": {
 		"name": "Patentext, Inc.",

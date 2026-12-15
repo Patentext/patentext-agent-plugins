@@ -33,7 +33,11 @@ try {
     const installed = join(root, client, 'plugins/cache', marketplace, 'patentext', version)
     const skills = readdirSync(join(source, 'skills'))
     assert.deepEqual(readdirSync(join(installed, 'skills')), skills)
-    for (const file of ['.mcp.json', ...skills.map((name) => 'skills/' + name + '/SKILL.md')]) {
+    for (const file of [
+      'LICENSE',
+      '.mcp.json',
+      ...skills.map((name) => 'skills/' + name + '/SKILL.md'),
+    ]) {
       assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(source, file)), file)
     }
     if (client === 'codex') {

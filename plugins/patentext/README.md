@@ -2,6 +2,12 @@
 
 This package connects Codex and Claude Code to the hosted Patentext server and supplies nine workflow skills. See the [installation guide](../../README.md) and [release checklist](../../TESTING.md).
 
+In Claude Code 2.1.275 or later, install from the Patentext marketplace with this command.
+
+```text
+/plugin install patentext --marketplace Patentext/patentext-agent-plugins
+```
+
 ## Package contents
 
 - `.codex-plugin/plugin.json`: OpenAI compatibility manifest, explicitly referencing the shared skills and MCP configuration.
@@ -24,3 +30,11 @@ Keep the endpoint synchronized in both MCP files. The portable format uses `type
 Write a short task-oriented description and keep the body under 400 words. Use the tool names from the server contract in backticks. Include the relevant public workflow guide slug so agents can find it through `read_product_docs`. Keep detailed product explanations in the guides. The pat skill covers polling, questionnaires and both approval paths.
 
 Keep both plugin versions and descriptions synchronized. The shared MCP config belongs at the package root. Never bundle a user session, access token or approval ID.
+
+## License
+
+The [MIT License](LICENSE) covers the plugin source, configuration, skills, documentation and validation scripts. Keep the copyright and permission notice with copies or substantial portions of this work.
+
+Patentext, Inc. reserves all rights in the Patentext name, logos, icons and other branding assets. These assets are excluded from the MIT license. No trademark rights are granted.
+
+The hosted MCP server, Pat and Patentext platform remain proprietary. Use of the hosted service is subject to the [Patentext Terms of Service](https://patentext.com/legal/terms-conditions).

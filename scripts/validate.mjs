@@ -23,6 +23,19 @@ const json = (path) => JSON.parse(read(path))
 
 export function validate(root) {
   const plugin = join(root, 'plugins/patentext')
+  const license = read(join(root, 'LICENSE')).replaceAll('\r\n', '\n')
+  assert.equal(json(join(root, 'package.json')).license, 'MIT', 'Expected MIT package license')
+  assert.match(license, /^MIT License\n\nCopyright \(c\) 2026 Patentext, Inc\.\n/)
+  assert.ok(license.includes('Permission is hereby granted, free of charge'))
+  assert.ok(
+    license.includes('The above copyright notice and this permission notice shall be included'),
+  )
+  assert.ok(license.trimEnd().endsWith('USE OR OTHER DEALINGS IN THE SOFTWARE.'))
+  assert.equal(
+    read(join(plugin, 'LICENSE')).replaceAll('\r\n', '\n'),
+    license,
+    'Plugin license differs',
+  )
   const codex = json(join(plugin, '.codex-plugin/plugin.json'))
   const claude = json(join(plugin, '.claude-plugin/plugin.json'))
   const shared = json(join(plugin, '.mcp.json'))
@@ -38,6 +51,7 @@ export function validate(root) {
   assert.ok(codex.description?.trim())
   for (const manifest of [claude, codex]) {
     assert.equal(manifest.name, 'patentext')
+    assert.equal(manifest.license, 'MIT', 'Expected MIT plugin license')
     assert.equal(manifest.version, codex.version, 'Plugin versions differ')
     assert.equal(manifest.description, codex.description)
     assert.equal(manifest.homepage, 'https://patentext.com')

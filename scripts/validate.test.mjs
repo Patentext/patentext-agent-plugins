@@ -7,6 +7,21 @@ import { validate } from './validate.mjs'
 
 const source = resolve(import.meta.dirname, '..')
 for (const [label, file, from, to, error] of [
+  ['license drift', 'LICENSE', 'Patentext, Inc.', 'Other', /Plugin license differs/],
+  [
+    'Claude license mismatch',
+    '.claude-plugin/plugin.json',
+    '"MIT"',
+    '"ISC"',
+    /Expected MIT plugin license/,
+  ],
+  [
+    'Codex license mismatch',
+    '.codex-plugin/plugin.json',
+    '"MIT"',
+    '"ISC"',
+    /Expected MIT plugin license/,
+  ],
   [
     'retired tool',
     'skills/strategy/SKILL.md',
@@ -40,7 +55,14 @@ for (const [label, file, from, to, error] of [
   test('rejects ' + label, (t) => {
     const root = mkdtempSync(join(tmpdir(), 'patentext-validate-'))
     t.after(() => rmSync(root, { recursive: true, force: true }))
-    for (const path of ['README.md', 'plugins', '.agents', '.claude-plugin'])
+    for (const path of [
+      'README.md',
+      'LICENSE',
+      'package.json',
+      'plugins',
+      '.agents',
+      '.claude-plugin',
+    ])
       cpSync(join(source, path), join(root, path), { recursive: true })
     const target = join(root, 'plugins/patentext', file)
     const body = readFileSync(target, 'utf8')
