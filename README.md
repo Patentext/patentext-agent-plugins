@@ -88,10 +88,6 @@ Use these settings for a new remote connection.
 
 Use one connection per client. Choose a client that accepts both JSON and server-sent events. Complete browser sign-in, then ask the agent to call `get_account` and check your organization before requesting changes.
 
-## Maintainers
-
-See the [validation and release checklist](TESTING.md) for local tests, hosted acceptance and rollout order.
-
 ## Help
 
 - **The plugin is missing:** check that you added the Patentext marketplace, then reopen your agent's plugin browser.

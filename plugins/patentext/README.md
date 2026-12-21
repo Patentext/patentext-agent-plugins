@@ -1,6 +1,6 @@
 # Patentext
 
-This package connects Codex and Claude Code to the hosted Patentext server and supplies nine workflow skills. See the [installation guide](../../README.md) and [release checklist](../../TESTING.md).
+This package connects Codex and Claude Code to the hosted Patentext server and supplies nine workflow skills. See the [installation guide](../../README.md).
 
 In Claude Code 2.1.275 or later, install from the Patentext marketplace with this command.
 
