@@ -27,7 +27,7 @@ Keep the endpoint synchronized in both MCP files. The portable format uses `type
 
 ## Maintain the skills
 
-Write a short task-oriented description and keep the body under 400 words. Use the tool names from the server contract in backticks. Include the relevant public workflow guide slug so agents can find it through `read_product_docs`. Keep detailed product explanations in the guides. The pat skill covers polling, questionnaires and both approval paths.
+Write a short task-oriented description and keep the body under 400 words. Use the tool names from the server contract in backticks. Include the relevant public workflow guide slug so agents can find it through `read_product_docs`. Keep detailed product explanations in the guides. The pat skill covers active turns, queued message recovery, questionnaires and both approval paths. Check parameter names against the matching server implementation. The tool snapshot only checks names and access levels.
 
 Keep both plugin versions and descriptions synchronized. The shared MCP config belongs at the package root. Never bundle a user session, access token or approval ID.
 

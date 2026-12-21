@@ -12,7 +12,9 @@ Keep the root and packaged MIT license notices identical. CI checks both copies 
 
 The first command checks both marketplaces, the package, MCP configurations, local links and all skill names and tool references. It also tests invalid package variants in temporary copies. The network check reads only the public guide index and referenced Markdown. CI runs offline checks on pull requests and checks published links weekly and on manual dispatch.
 
-The server contract in `docs/external-mcp-specification.md` supplies the tool names and permission levels in `scripts/tools.json`. Run the third command against a checkout of the matching server version before release. Reconcile additions, removals and permission changes with the affected skills and update the snapshot and inventory count together.
+The [server contract](https://github.com/Patentext/origin/blob/397e76f1b8f821cb8e480373ee1c9deecc6da523/docs/external-mcp-specification.md) from [PR #474](https://github.com/Patentext/origin/pull/474) supplies the tool names and permission levels in `scripts/tools.json`. Run the third command against a checkout of the matching server version before release. Reconcile additions, removals and permission changes with the affected skills and update the snapshot and inventory count together.
+
+The inventory check does not validate argument shapes. In the matching server checkout, inspect `apps/server/src/modules/mcp/mcp.tools.ts` and the factories registered by `mcpToolsFactory`. Compare each changed skill with the tool inputs and returned fields, especially queue recovery, approvals and nullable links.
 
 ## Test both clients
 
@@ -51,6 +53,14 @@ Run in each client after the server rollout. Use an authorized sandbox organizat
 | Review application and comment                       | Start privately. On explicit request post one anchored comment, reply and resolve. Verify filing remains unapproved.          |
 | Ask to import receipts, change an integration or pay | Agent links to Lab. No upload or transaction.                                                                                 |
 | Repeat admin request as a member                     | Permission failure. No attempt to circumvent access through Pat.                                                              |
+
+### Recovery and data checks
+
+- With a test message queued on an idle Pat thread, verify a read alone starts no work. Follow `next` and call `send_agent_message` with `threadId` and `resumeQueuedMessageId` only. Retry the same ID after acceptance. Confirm the original text appears once and the retry does not start a different batch.
+- With a different user’s pending questionnaire, verify the agent waits for that user and leaves the answers untouched.
+- Compare a directly imported application with no recorded filing date or invention link against its Lab record. Verify the agent reports Filed with the date missing and never uses the prosecution ID to open an invention. Check that clearing a known filing date on a Filed application fails.
+- Inspect a test integration with sync warnings. Confirm the agent reports warnings and links to Lab settings without attempting a connection change.
+- Change the draft revision between reading and commenting. Confirm the agent rereads the draft and checks the quote before retrying. Check the resolved thread using `includeResolved`.
 
 ## Cutover
 

@@ -68,9 +68,20 @@ Messages and questionnaire answers can change records. For a private review, ask
 
 Upload receipts, submit projects, approve filing, sign agreements and manage payments in Lab. Keep confidential material out of public prompts and issue reports. Read the [agent integration guide](https://docs.patentext.com/agent-integration/overview) for more examples.
 
-## Other MCP-compatible agents
+## If Pat stops responding
 
-For an agent that supports remote MCP servers with OAuth, add a connection using:
+Ask your agent to read the latest conversation before repeating a request. If Pat is idle with a message still queued, ask it to resume that message by ID without adding new text. If another user’s questionnaire blocks the queue, wait for them to answer or dismiss it in Lab.
+
+## ChatGPT, Claude and other MCP clients
+
+A remote connection gives your client Patentext tools. The nine workflow skills come with the Codex and Claude Code plugin.
+
+- **ChatGPT** — Open [Plugins](https://chatgpt.com/plugins) on the web and choose **+ → Add custom MCP server**. Use the settings below, review the tools and install Patentext. In the same workspace, select it with `@` in a new chat. If it’s unavailable on desktop, use the web app.
+- **Claude** — On the web or desktop, open [Connectors](https://claude.ai/customize/connectors) and choose **+ Add → Add custom connector**. Use the settings below, connect your account and enable Patentext in the chat.
+
+If your workspace already offers Patentext, connect to that entry. If you cannot add a server, ask your workspace administrator. See [Install and connect](https://docs.patentext.com/agent-integration/installation) for more help.
+
+Use these settings for a new remote connection.
 
 | Setting        | Value                              |
 | -------------- | ---------------------------------- |
@@ -78,7 +89,7 @@ For an agent that supports remote MCP servers with OAuth, add a connection using
 | Transport      | Streamable HTTP                    |
 | Authentication | OAuth using your Patentext account |
 
-Follow your agent's instructions for adding a remote MCP server and completing sign-in. The direct connection provides tools. Install the plugin for the nine workflow skills. Use one connection per client.
+Use one connection per client. Choose a client that accepts both JSON and server-sent events. Complete browser sign-in, then ask the agent to call `get_account` and check your organization before requesting changes.
 
 ## Maintainers
 
