@@ -28,5 +28,6 @@
 		"composerIcon": "./assets/icon.png",
 		"logo": "./assets/icon.png"
 	},
-	"homepage": "https://patentext.com"
+	"homepage": "https://patentext.com",
+	"repository": "https://github.com/Patentext/patentext-agent-plugins"
 }
