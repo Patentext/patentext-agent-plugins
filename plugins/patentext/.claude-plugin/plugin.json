@@ -19,6 +19,8 @@
 	},
 	"displayName": "Patentext",
 	"homepage": "https://patentext.com",
+	"repository": "https://github.com/Patentext/patentext-agent-plugins",
+	"documentationUrl": "https://docs.patentext.com",
 	"privacyPolicyUrl": "https://patentext.com/legal/privacy-policy",
 	"termsOfServiceUrl": "https://patentext.com/legal/terms-conditions",
 	"supportUrl": "https://patentext.com/contact-us",
