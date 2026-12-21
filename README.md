@@ -18,8 +18,6 @@ The client and provider sign separately outside the plugin. Project submission a
 
 [Patentext, Inc. provides the software](https://patentext.com/legal/terms-conditions). If you engage [Patentext Services LLC](https://patentext.com/services) under a separate agreement, its patent agents registered with the United States Patent and Trademark Office (USPTO) handle U.S. patent preparation and filing.
 
-[Alexander R. Flake](https://patentext.com/services/provisional-patent-application), Patentext’s co-founder, is a registered patent agent in the United States ([USPTO registration No. 76,727](https://oedci.uspto.gov/OEDCI/practitionerSearchEntry#roster)). When assigned to your matter, he handles patent work before the USPTO under the separate engagement. Using Pat does not engage him or mean he has reviewed its replies.
-
 ## Install
 
 Choose your agent below. The plugin connects to Patentext's hosted service. You do not need a local server.
