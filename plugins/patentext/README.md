@@ -10,7 +10,7 @@ In Claude Code 2.1.275 or later, install from the Patentext marketplace with thi
 
 ## Who writes Pat’s replies?
 
-Pat is the same AI agent that Patentext, Inc. operates in Patentext Lab. When your assistant sends a message to Pat, Patentext receives it and sends the message and relevant Lab context through Cloudflare AI Gateway to Anthropic. A separate Claude model run by Anthropic writes Pat’s reply. Your assistant may summarize that reply. Looking up a record alone does not start a conversation with Pat.
+Patentext, Inc. operates Pat, the same AI agent you use in Patentext Lab. When your assistant sends Pat a message, Patentext forwards it and relevant Lab context through Cloudflare AI Gateway to the model provider. That provider, currently Anthropic, runs a separate AI model that writes Pat’s reply. Your assistant may summarize that reply. Looking up a record alone does not start a conversation with Pat.
 
 **AI-generated answers and drafts are not legal advice.** Consult a patent attorney or a registered patent agent acting within their scope of practice before relying on any output or making filing decisions.
 
