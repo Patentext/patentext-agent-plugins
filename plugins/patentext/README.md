@@ -8,6 +8,20 @@ In Claude Code 2.1.275 or later, install from the Patentext marketplace with thi
 /plugin install patentext --marketplace Patentext/patentext-agent-plugins
 ```
 
+## Who writes Pat’s replies?
+
+Patentext, Inc. operates Pat, the same AI agent you use in Patentext Lab. When your assistant sends Pat a message, Patentext forwards it and relevant Lab context through Cloudflare AI Gateway to the model provider. That provider, currently Anthropic, runs a separate AI model that writes Pat’s reply. Your assistant may summarize that reply. Looking up a record alone does not start a conversation with Pat.
+
+**AI-generated answers and drafts are not legal advice.** Consult a patent attorney or a registered patent agent acting within their scope of practice before relying on any output or making filing decisions.
+
+## Engagements and filing
+
+The plugin can check engagement status and link to Lab. Only an administrator in Lab can start an engagement request, enter the conflict statement and confirm the signer. Neither Pat nor a plugin approval can start the request.
+
+The client and provider sign separately outside the plugin. Project submission and filing approval take place in Lab. The plugin cannot represent you or file a patent application.
+
+[Patentext, Inc. provides the software](https://patentext.com/legal/terms-conditions). If you engage [Patentext Services LLC](https://patentext.com/services) under a separate agreement, its patent agents registered with the United States Patent and Trademark Office (USPTO) handle U.S. patent preparation and filing.
+
 ## Package contents
 
 - `.codex-plugin/plugin.json`: OpenAI compatibility manifest, explicitly referencing the shared skills and MCP configuration.

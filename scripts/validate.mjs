@@ -144,9 +144,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (args.includes('--spec')) {
     const source = read(args[args.indexOf('--spec') + 1])
     const rows = [...source.matchAll(/^\|\s*`(\w+)`\s*\|\s*(Read|Approval|Direct|Decision)\s*\|/gm)]
-    assert.equal(rows.length, 47)
+    assert.equal(rows.length, Object.keys(tools).length)
     assert.deepEqual(Object.fromEntries(rows.map(([, name, level]) => [name, level])), tools)
   }
-  console.log('Validated both marketplaces, nine skills and all 47 MCP tools')
+  console.log('Validated both marketplaces, nine skills and all ' + Object.keys(tools).length + ' MCP tools')
   if (args.includes('--docs')) await checkDocs(paths)
 }

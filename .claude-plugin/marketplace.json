@@ -8,7 +8,7 @@
 		{
 			"name": "patentext",
 			"source": "./plugins/patentext",
-			"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
+			"description": "Manage inventions, disclosures and patent projects. Pat, the AI agent in Patentext Lab, uses models from major providers to write replies. Not legal advice.",
 			"homepage": "https://patentext.com"
 		}
 	],

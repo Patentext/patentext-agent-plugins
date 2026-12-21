@@ -35,7 +35,6 @@
   "read_product_docs": "Read",
   "rename_agent_thread": "Direct",
   "reply_to_patent_application_thread": "Direct",
-  "request_engagement": "Approval",
   "resolve_patent_application_thread": "Direct",
   "respond_to_approval": "Decision",
   "revoke_invitation": "Approval",
