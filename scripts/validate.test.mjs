@@ -6,6 +6,36 @@ import { join, resolve } from 'node:path'
 import { validate } from './validate.mjs'
 
 const source = resolve(import.meta.dirname, '..')
+function createFixture(t) {
+  const root = mkdtempSync(join(tmpdir(), 'patentext-validate-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  for (const path of [
+    'README.md',
+    'LICENSE',
+    'package.json',
+    'plugins',
+    'examples',
+    '.agents',
+    '.claude-plugin',
+  ])
+    cpSync(join(source, path), join(root, path), { recursive: true })
+  return root
+}
+
+for (const file of ['mcp.json', 'assets/README.md']) {
+  test('rejects bundled ' + file, (t) => {
+    const root = createFixture(t)
+    writeFileSync(join(root, 'plugins/patentext', file), '{}')
+    assert.throws(() => validate(root), { message: 'Keep ' + file + ' outside the plugin' })
+  })
+}
+
+test('rejects mismatched icons', (t) => {
+  const root = createFixture(t)
+  writeFileSync(join(root, 'plugins/patentext/.claude-plugin/icon.png'), 'different')
+  assert.throws(() => validate(root), /Plugin icons differ/)
+})
+
 for (const [label, file, from, to, error] of [
   ['license drift', 'LICENSE', 'Patentext, Inc.', 'Other', /Plugin license differs/],
   [
@@ -53,17 +83,7 @@ for (const [label, file, from, to, error] of [
   ],
 ]) {
   test('rejects ' + label, (t) => {
-    const root = mkdtempSync(join(tmpdir(), 'patentext-validate-'))
-    t.after(() => rmSync(root, { recursive: true, force: true }))
-    for (const path of [
-      'README.md',
-      'LICENSE',
-      'package.json',
-      'plugins',
-      '.agents',
-      '.claude-plugin',
-    ])
-      cpSync(join(source, path), join(root, path), { recursive: true })
+    const root = createFixture(t)
     const target = join(root, 'plugins/patentext', file)
     const body = readFileSync(target, 'utf8')
     assert.ok(body.includes(from))

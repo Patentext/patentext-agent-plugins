@@ -13,9 +13,8 @@ In Claude Code 2.1.275 or later, install from the Patentext marketplace with thi
 - `.codex-plugin/plugin.json`: OpenAI compatibility manifest, explicitly referencing the shared skills and MCP configuration.
 - `.claude-plugin/plugin.json`: Claude Code plugin metadata.
 - `.mcp.json`: shared remote MCP connection configuration for OpenAI clients and Claude Code.
-- `mcp.json`: equivalent connection settings in the portable Agent Plugins MCP format.
 - `skills/<name>/SKILL.md` contains a short workflow, relevant tools and a guide to read on demand.
-- `assets/`: plugin branding assets.
+- Codex uses `assets/icon.png` and Claude uses `.claude-plugin/icon.png`.
 
 The package uses the supported OpenAI compatibility layout because the local Codex 0.162.0 loader discovered the strategy skill but reported no MCP servers with a root portable `plugin.json`. Using `.codex-plugin/plugin.json` with `mcpServers: "./.mcp.json"` restored server discovery. Keep the root portable manifest absent while this workaround is needed.
 
@@ -23,7 +22,7 @@ The package uses the supported OpenAI compatibility layout because the local Cod
 
 The production endpoint is `https://server.patentext.com/mcp`, using Streamable HTTP and OAuth. Users authenticate with their own Patentext accounts; do not include access tokens or client secrets in the package.
 
-Keep the endpoint synchronized in both MCP files. The portable format uses `type: "streamable-http"`; `.mcp.json` uses `type: "http"`. The server publishes OAuth discovery metadata for clients to initiate sign-in.
+Keep the [portable Agent Plugins example](../../examples/mcp.json) synchronized with the endpoint in `.mcp.json`. The example uses `type: "streamable-http"` and the packaged configuration uses `type: "http"`. The server publishes OAuth discovery metadata for clients to initiate sign-in.
 
 ## Maintain the skills
 
@@ -36,5 +35,7 @@ Keep both plugin versions and descriptions synchronized. The shared MCP config b
 The [MIT License](LICENSE) covers the plugin source, configuration, skills, documentation and validation scripts. Keep the copyright and permission notice with copies or substantial portions of this work.
 
 Patentext, Inc. reserves all rights in the Patentext name, logos, icons and other branding assets. These assets are excluded from the MIT license. No trademark rights are granted.
+
+Use your own branding for a fork unless you have permission to use Patentext branding. Replace both copies of `icon.png` with identical artwork and update both manifests if the paths change.
 
 The hosted MCP server, Pat and Patentext platform remain proprietary. Use of the hosted service is subject to the [Patentext Terms of Service](https://patentext.com/legal/terms-conditions).

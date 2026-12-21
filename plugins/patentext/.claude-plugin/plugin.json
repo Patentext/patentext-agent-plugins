@@ -1,6 +1,6 @@
 {
 	"name": "patentext",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"license": "MIT",
 	"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
 	"author": {
@@ -12,5 +12,5 @@
 	"privacyPolicyUrl": "https://patentext.com/legal/privacy-policy",
 	"termsOfServiceUrl": "https://patentext.com/legal/terms-conditions",
 	"supportUrl": "https://patentext.com/contact-us",
-	"icon": "./assets/icon.png"
+	"icon": "./.claude-plugin/icon.png"
 }
