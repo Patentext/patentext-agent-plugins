@@ -16,7 +16,7 @@ Pat is the same AI agent that Patentext, Inc. operates in Patentext Lab. When yo
 
 ## Engagements and filing
 
-An administrator can use the plugin to request an engagement letter. After approval, Patentext uses the organization’s profile, signer details and conflict statement to start the paperwork with the provider shown in the request. Approving this request does not sign the letter, establish representation or authorize a filing.
+The plugin can check engagement status and link to Lab. Only an administrator in Lab can start an engagement request, enter the conflict statement and confirm the signer. Neither Pat nor a plugin approval can start the request.
 
 The client and provider sign separately outside the plugin. Project submission and filing approval take place in Lab. The plugin cannot represent you or file a patent application.
 
