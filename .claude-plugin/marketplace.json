@@ -8,9 +8,9 @@
 		{
 			"name": "patentext",
 			"source": "./plugins/patentext",
-			"description": "Connect your agent to the Patentext platform to build your patent strategy and manage your portfolio.",
+			"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
 			"homepage": "https://patentext.com"
 		}
 	],
-	"description": "Official Patentext plugins for patent strategy and portfolio management."
+	"description": "Official Patentext plugin for Lab and Pat."
 }
