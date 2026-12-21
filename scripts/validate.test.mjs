@@ -75,6 +75,13 @@ for (const [label, file, from, to, error] of [
   ],
   ['endpoint drift', '.mcp.json', 'server.patentext.com', 'example.com', assert.AssertionError],
   [
+    'keyword drift',
+    '.claude-plugin/plugin.json',
+    '"keywords": [',
+    '"keywords": ["extra",',
+    /keywords differ/,
+  ],
+  [
     'version drift',
     '.claude-plugin/plugin.json',
     '"version": "',
