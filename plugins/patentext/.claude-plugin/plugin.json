@@ -3,12 +3,24 @@
 	"version": "0.2.1",
 	"license": "MIT",
 	"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
+	"keywords": [
+		"patents",
+		"intellectual property",
+		"IP strategy",
+		"inventions",
+		"invention disclosure",
+		"patent applications",
+		"patent review",
+		"patent portfolio management"
+	],
 	"author": {
 		"name": "Patentext",
 		"url": "https://patentext.com"
 	},
 	"displayName": "Patentext",
 	"homepage": "https://patentext.com",
+	"repository": "https://github.com/Patentext/patentext-agent-plugins",
+	"documentationUrl": "https://docs.patentext.com",
 	"privacyPolicyUrl": "https://patentext.com/legal/privacy-policy",
 	"termsOfServiceUrl": "https://patentext.com/legal/terms-conditions",
 	"supportUrl": "https://patentext.com/contact-us",

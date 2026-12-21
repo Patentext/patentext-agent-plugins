@@ -52,6 +52,9 @@ export function validate(root) {
   assert.equal(codex.mcpServers, './.mcp.json')
   assert.match(codex.version, /^\d+\.\d+\.\d+$/)
   assert.ok(codex.description?.trim())
+  assert.ok(Array.isArray(codex.keywords) && codex.keywords.length > 0, 'Missing plugin keywords')
+  assert.ok(codex.keywords.every((term) => typeof term === 'string' && term.trim()))
+  assert.deepEqual(claude.keywords, codex.keywords, 'Plugin keywords differ')
   for (const manifest of [claude, codex]) {
     assert.equal(manifest.name, 'patentext')
     assert.equal(manifest.license, 'MIT', 'Expected MIT plugin license')
