@@ -8,7 +8,7 @@
 		{
 			"name": "patentext",
 			"source": "./plugins/patentext",
-			"description": "Work with Pat on IP strategy, inventions, disclosures and projects. Review applications, manage your portfolio and administer Lab access.",
+			"description": "Manage inventions, disclosures and patent projects. Pat, Patentext Lab’s AI agent, uses Anthropic’s Claude to write replies. Not legal advice.",
 			"homepage": "https://patentext.com"
 		}
 	],

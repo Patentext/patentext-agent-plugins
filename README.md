@@ -4,6 +4,20 @@
 
 Install one plugin to connect to Patentext Lab and work with Pat. The plugin includes nine workflow skills and the hosted MCP connection. You need an active Lab membership and a client with plugin support. Each action uses your organization's current permissions and subscription.
 
+## Who writes Pat’s replies?
+
+Pat is the same AI agent that Patentext, Inc. operates in Patentext Lab. When your assistant sends a message to Pat, Patentext receives it and sends the message and relevant Lab context through Cloudflare AI Gateway to Anthropic. A separate Claude model run by Anthropic writes Pat’s reply. Your assistant may summarize that reply. Looking up a record alone does not start a conversation with Pat.
+
+**AI-generated answers and drafts are not legal advice.** Consult a patent attorney or a registered patent agent acting within their scope of practice before relying on any output or making filing decisions.
+
+## Engagements and filing
+
+An administrator can use the plugin to request an engagement letter. After approval, Patentext uses the organization’s profile, signer details and conflict statement to start the paperwork with the provider shown in the request. Approving this request does not sign the letter, establish representation or authorize a filing.
+
+The client and provider sign separately outside the plugin. Project submission and filing approval take place in Lab. The plugin cannot represent you or file a patent application.
+
+[Patentext, Inc. provides the software](https://patentext.com/legal/terms-conditions). If you engage [Patentext Services LLC](https://patentext.com/services) under a separate agreement, its patent agents registered with the United States Patent and Trademark Office (USPTO) handle U.S. patent preparation and filing.
+
 ## Install
 
 Choose your agent below. The plugin connects to Patentext's hosted service. You do not need a local server.
