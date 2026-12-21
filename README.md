@@ -76,10 +76,7 @@ Ask your agent to read the latest conversation before repeating a request. If Pa
 
 A remote connection gives your client Patentext tools. The nine workflow skills come with the Codex and Claude Code plugin.
 
-- **ChatGPT** — Open [Plugins](https://chatgpt.com/plugins) on the web and choose **+ → Add custom MCP server**. Use the settings below, review the tools and install Patentext. In the same workspace, select it with `@` in a new chat. If it’s unavailable on desktop, use the web app.
-- **Claude** — On the web or desktop, open [Connectors](https://claude.ai/customize/connectors) and choose **+ Add → Add custom connector**. Use the settings below, connect your account and enable Patentext in the chat.
-
-If your workspace already offers Patentext, connect to that entry. If you cannot add a server, ask your workspace administrator. See [Install and connect](https://docs.patentext.com/agent-integration/installation) for more help.
+Follow [Install and connect](https://docs.patentext.com/agent-integration/installation) for ChatGPT and Claude setup on the web and desktop. If your workspace already offers Patentext, connect to that entry.
 
 Use these settings for a new remote connection.
 

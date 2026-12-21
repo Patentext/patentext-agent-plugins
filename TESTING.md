@@ -64,6 +64,6 @@ Run in each client after the server rollout. Use an authorized sandbox organizat
 
 ## Cutover
 
-1. Confirm the 47-tool server is deployed and the hosted checks above pass. The previous strategy skill relies on retired calls. Coordinate marketplace and server rollout.
-2. Merge the plugin PR, tag the reviewed commit `v0.2.0` and publish release notes. Refresh both marketplaces and repeat the read-only checks on clean installs.
-3. Publish the companion guides. Rerun the link check. If the rollout fails, restore matching server and plugin versions together.
+1. Confirm the 47-tool server is deployed and the hosted checks above pass. The previous strategy skill relies on retired calls.
+2. Release the plugin and [companion guides](https://github.com/Patentext/web-public/pull/56) together. Tag the reviewed plugin commit `v0.2.0` and publish release notes.
+3. Refresh both marketplaces and repeat the read-only checks on clean installs. Run `npm run check:docs` and confirm the published installation guide includes ChatGPT and Claude setup. If the rollout fails, restore compatible server, plugin and documentation versions together.
