@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import tools from './tools.json' with { type: 'json' }
@@ -39,7 +39,10 @@ export function validate(root) {
   const codex = json(join(plugin, '.codex-plugin/plugin.json'))
   const claude = json(join(plugin, '.claude-plugin/plugin.json'))
   const shared = json(join(plugin, '.mcp.json'))
-  const portable = json(join(plugin, 'mcp.json'))
+  const portable = json(join(root, 'examples/mcp.json'))
+  for (const file of ['mcp.json', 'assets/README.md']) {
+    assert.ok(!existsSync(join(plugin, file)), 'Keep ' + file + ' outside the plugin')
+  }
   assert.equal(
     existsSync(join(plugin, 'plugin.json')),
     false,
@@ -57,10 +60,12 @@ export function validate(root) {
     assert.equal(manifest.homepage, 'https://patentext.com')
     assert.ok(manifest.author.name.trim())
   }
-  for (const icon of [claude.icon, codex.interface.logo, codex.interface.composerIcon]) {
-    assert.equal(icon, './assets/icon.png')
-    assert.ok(statSync(join(plugin, icon)).size > 0)
-  }
+  assert.equal(claude.icon, './.claude-plugin/icon.png')
+  assert.equal(codex.interface.logo, './assets/icon.png')
+  assert.equal(codex.interface.composerIcon, codex.interface.logo)
+  const icon = readFileSync(join(plugin, claude.icon))
+  assert.ok(icon.length > 0)
+  assert.ok(icon.equals(readFileSync(join(plugin, codex.interface.logo))), 'Plugin icons differ')
   for (const dir of ['.agents/plugins', '.claude-plugin']) {
     const catalog = json(join(root, dir, 'marketplace.json'))
     assert.equal(catalog.name, marketplace)
