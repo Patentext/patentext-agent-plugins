@@ -14,7 +14,6 @@ In Claude Code 2.1.275 or later, install from the Patentext marketplace with thi
 - `.claude-plugin/plugin.json`: Claude Code plugin metadata.
 - `.mcp.json`: shared remote MCP connection configuration for OpenAI clients and Claude Code.
 - `skills/<name>/SKILL.md` contains a short workflow, relevant tools and a guide to read on demand.
-- Codex uses `assets/icon.png` and Claude uses `.claude-plugin/icon.png`.
 
 The package uses the supported OpenAI compatibility layout because the local Codex 0.162.0 loader discovered the strategy skill but reported no MCP servers with a root portable `plugin.json`. Using `.codex-plugin/plugin.json` with `mcpServers: "./.mcp.json"` restored server discovery. Keep the root portable manifest absent while this workaround is needed.
 
@@ -36,6 +35,6 @@ The [MIT License](LICENSE) covers the plugin source, configuration, skills, docu
 
 Patentext, Inc. reserves all rights in the Patentext name, logos, icons and other branding assets. These assets are excluded from the MIT license. No trademark rights are granted.
 
-Use your own branding for a fork unless you have permission to use Patentext branding. Replace both copies of `icon.png` with identical artwork and update both manifests if the paths change.
+Use your own branding for a fork unless you have permission to use Patentext branding. Use identical artwork for the Codex and Claude icons and update both manifests if the paths change.
 
 The hosted MCP server, Pat and Patentext platform remain proprietary. Use of the hosted service is subject to the [Patentext Terms of Service](https://patentext.com/legal/terms-conditions).
